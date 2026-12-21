@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="40" x2="830" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#0E3560"/><stop offset=".52" stop-color="#101D35"/><stop offset="1" stop-color="#101629"/></linearGradient>
+    <linearGradient id="beam" x1="155" y1="400" x2="640" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#246BFD" stop-opacity="0"/><stop offset=".5" stop-color="#77A9FF" stop-opacity=".78"/><stop offset="1" stop-color="#77A9FF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 224 -315 0 594 202)" gradientUnits="userSpaceOnUse"><stop stop-color="#246BFD" stop-opacity=".36"/><stop offset="1" stop-color="#246BFD" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h900v500H0z"/><path fill="url(#glow)" d="M0 0h900v500H0z"/>
+  <path stroke="#7BBFFF" stroke-opacity=".13" d="M0 90h900M0 170h900M0 250h900M0 330h900M0 410h900M90 0v500M180 0v500M270 0v500M360 0v500M450 0v500M540 0v500M630 0v500M720 0v500M810 0v500"/>
+  <path stroke="url(#beam)" stroke-width="2" d="m82 430 530-380"/><path stroke="#77A9FF" stroke-opacity=".5" d="m486 96 98-20m-68 48 98-20M144 375l58 42m-32-76 58 42"/>
+  <path fill="#08111F" fill-opacity=".8" stroke="#63AEFF" stroke-opacity=".56" stroke-width="2" d="m588 84 114 22 33 91-54 202-131-12-29-163 67-140Z"/>
+  <path fill="#246BFD" fill-opacity=".19" d="m601 111 84 17 23 68-43 168-91-9-20-132 47-112Z"/>
+  <path stroke="#9DCEFF" stroke-opacity=".42" d="m613 152 44 9 12 29-22 92-48-5-10-71 24-54Z"/><path stroke="#9DCEFF" stroke-opacity=".42" d="m611 227 52 11m-61 31 52 11"/>
+  <circle cx="737" cy="111" r="4" fill="#77A9FF"/><circle cx="157" cy="151" r="3" fill="#A78BFA"/><path stroke="#77A9FF" stroke-opacity=".62" d="M102 118h46m-23-23v46M758 337h34m-17-17v34"/>
+  <text x="70" y="407" fill="#CBE5FF" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="5">PUBG MOBILE</text><text x="72" y="439" fill="#78A9DA" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">UC LOADOUT</text>
+</svg>

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 500" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="70" y1="28" x2="840" y2="480" gradientUnits="userSpaceOnUse"><stop stop-color="#382344"/><stop offset=".5" stop-color="#19172C"/><stop offset="1" stop-color="#101525"/></linearGradient>
+    <linearGradient id="slash" x1="168" y1="394" x2="681" y2="62" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA" stop-opacity="0"/><stop offset=".48" stop-color="#C9B8FF" stop-opacity=".78"/><stop offset="1" stop-color="#C9B8FF" stop-opacity="0"/></linearGradient>
+    <radialGradient id="glow" cx="0" cy="0" r="1" gradientTransform="matrix(0 215 -310 0 585 210)" gradientUnits="userSpaceOnUse"><stop stop-color="#A78BFA" stop-opacity=".34"/><stop offset="1" stop-color="#A78BFA" stop-opacity="0"/></radialGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h900v500H0z"/><path fill="url(#glow)" d="M0 0h900v500H0z"/>
+  <path stroke="#C1A7FF" stroke-opacity=".11" d="M0 90h900M0 170h900M0 250h900M0 330h900M0 410h900M90 0v500M180 0v500M270 0v500M360 0v500M450 0v500M540 0v500M630 0v500M720 0v500M810 0v500"/>
+  <path stroke="url(#slash)" stroke-width="2" d="m88 430 548-383"/><path stroke="#C1A7FF" stroke-opacity=".42" d="m500 92 106-21m-75 52 106-21M134 369l76 56m-51-91 76 56"/>
+  <path fill="#0A101D" fill-opacity=".82" stroke="#B89BFF" stroke-opacity=".55" stroke-width="2" d="m589 87 114 18 36 92-58 203-130-12-28-164 66-137Z"/>
+  <path fill="#A78BFA" fill-opacity=".17" d="m603 112 85 15 26 69-48 169-90-8-21-133 48-112Z"/>
+  <path stroke="#E2D7FF" stroke-opacity=".45" d="m622 148 43 7 15 31-27 95-48-5-7-72 24-56Z"/><path stroke="#E2D7FF" stroke-opacity=".45" d="m608 242 55 10m-65 30 55 10"/>
+  <circle cx="739" cy="110" r="4" fill="#C9B8FF"/><circle cx="157" cy="151" r="3" fill="#77A9FF"/><path stroke="#C9B8FF" stroke-opacity=".62" d="M102 118h46m-23-23v46M758 337h34m-17-17v34"/>
+  <text x="70" y="407" fill="#E4D9FF" font-family="Arial,sans-serif" font-size="28" font-weight="700" letter-spacing="5">FREE FIRE</text><text x="72" y="439" fill="#B4A1DE" font-family="Arial,sans-serif" font-size="12" letter-spacing="4">DIAMOND DROP</text>
+</svg>
