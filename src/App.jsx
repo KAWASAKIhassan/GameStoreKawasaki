@@ -8,19 +8,21 @@ import Footer from './components/Footer.jsx';
 import { products } from './data/products.js';
 import { games } from './data/games.js';
 import { MAX_QUANTITY, readCart, writeCart } from './services/cartStorage.js';
+import { assetUrl, currentRoute, routeUrl } from './services/paths.js';
 
 const routes = new Set(['/', '/games', '/bundles', '/games/pubg-mobile', '/games/free-fire']);
 const CURRENCY_STORAGE_KEY = 'gsk-currency-v1';
-const getPath = () => routes.has(window.location.pathname.replace(/\/$/, '') || '/') ? window.location.pathname.replace(/\/$/, '') || '/' : '/';
+const getPath = () => { const path = currentRoute(window.location.pathname); return routes.has(path) ? path : '/'; };
 const getInitialCurrency = () => {
   try { return window.localStorage.getItem(CURRENCY_STORAGE_KEY) === 'USD' ? 'USD' : 'YER'; }
   catch { return 'YER'; }
 };
 
 function RouteIntro({ title, description, onNavigate }) {
-  const gameId = window.location.pathname.includes('pubg-mobile') ? 'pubg-mobile' : window.location.pathname.includes('free-fire') ? 'free-fire' : null;
+  const path = currentRoute(window.location.pathname);
+  const gameId = path.includes('pubg-mobile') ? 'pubg-mobile' : path.includes('free-fire') ? 'free-fire' : null;
   const art = gameId === 'pubg-mobile' ? '/images/games/pubg-mobile.png' : gameId === 'free-fire' ? '/images/games/free-fire.png' : null;
-  return <section className="game-page-intro shell"><div className="route-breadcrumb"><a href="/" onClick={(event) => { event.preventDefault(); onNavigate('/'); }}>الرئيسية</a><span aria-hidden="true">/</span><span>{title}</span></div><div className="game-intro-layout"><div><span className="eyebrow"><span className="eyebrow__line" /> GAMESTORE / KAWASAKI</span><h1>{title}<span className="heading-dot">.</span></h1><p>{description}</p></div>{art && <div className="game-intro-art"><img src={art} alt={`شعار ${title}`} /></div>}</div></section>;
+  return <section className="game-page-intro shell"><div className="route-breadcrumb"><a href={routeUrl('/')} onClick={(event) => { event.preventDefault(); onNavigate('/'); }}>الرئيسية</a><span aria-hidden="true">/</span><span>{title}</span></div><div className="game-intro-layout"><div><span className="eyebrow"><span className="eyebrow__line" /> GAMESTORE / KAWASAKI</span><h1>{title}<span className="heading-dot">.</span></h1><p>{description}</p></div>{art && <div className="game-intro-art"><img src={assetUrl(art)} alt={`شعار ${title}`} /></div>}</div></section>;
 }
 
 function HomeDiscovery({ onNavigate }) {
@@ -29,8 +31,8 @@ function HomeDiscovery({ onNavigate }) {
     { id: 'free-fire', title: 'باقات Free Fire', description: 'اختر من فئتي جواهر Free Fire المعتمدتين.', path: '/games/free-fire', accent: 'violet', logo: '/images/games/free-fire.png' },
   ];
   return <section className="home-discovery shell" aria-labelledby="discovery-title">
-    <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow__line" /> وصول سريع</div><h2 id="discovery-title">استكشف الباقات<span className="heading-dot">.</span></h2></div><a className="product-detail-button" href="/bundles" onClick={(event) => { event.preventDefault(); onNavigate('/bundles'); }}>عرض كل الباقات ↗</a></div>
-    <div className="discovery-grid">{entries.map((entry) => <a key={entry.id} href={entry.path} className={`discovery-card discovery-card--${entry.accent}`} onClick={(event) => { event.preventDefault(); onNavigate(entry.path); }}><div><span className="mono-label">{entry.id === 'pubg-mobile' ? 'PUBG MOBILE' : 'FREE FIRE'}</span><h3>{entry.title}</h3><p>{entry.description}</p></div><img className="discovery-card__logo" src={entry.logo} alt={`شعار ${entry.id === 'pubg-mobile' ? 'PUBG Mobile' : 'Free Fire'}`} loading="lazy" decoding="async" /><span className="discovery-card__arrow" aria-hidden="true">↗</span></a>)}</div>
+    <div className="section-heading"><div><div className="eyebrow"><span className="eyebrow__line" /> وصول سريع</div><h2 id="discovery-title">استكشف الباقات<span className="heading-dot">.</span></h2></div><a className="product-detail-button" href={routeUrl('/bundles')} onClick={(event) => { event.preventDefault(); onNavigate('/bundles'); }}>عرض كل الباقات ↗</a></div>
+    <div className="discovery-grid">{entries.map((entry) => <a key={entry.id} href={routeUrl(entry.path)} className={`discovery-card discovery-card--${entry.accent}`} onClick={(event) => { event.preventDefault(); onNavigate(entry.path); }}><div><span className="mono-label">{entry.id === 'pubg-mobile' ? 'PUBG MOBILE' : 'FREE FIRE'}</span><h3>{entry.title}</h3><p>{entry.description}</p></div><img className="discovery-card__logo" src={assetUrl(entry.logo)} alt={`شعار ${entry.id === 'pubg-mobile' ? 'PUBG Mobile' : 'Free Fire'}`} loading="lazy" decoding="async" /><span className="discovery-card__arrow" aria-hidden="true">↗</span></a>)}</div>
   </section>;
 }
 
@@ -57,7 +59,8 @@ export default function App() {
   const closeCart = useCallback(() => setCartOpen(false), []);
   const navigate = useCallback((path) => {
     const nextPath = routes.has(path) ? path : '/';
-    if (nextPath !== window.location.pathname) window.history.pushState({}, '', nextPath);
+    const nextUrl = routeUrl(nextPath);
+    if (nextUrl !== window.location.pathname) window.history.pushState({}, '', nextUrl);
     setCurrentPath(nextPath);
     window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   }, []);

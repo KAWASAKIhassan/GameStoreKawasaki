@@ -4,6 +4,7 @@ import { products } from '../data/products.js';
 import { storefront } from '../data/storefront.js';
 import { formatPrice, productPrice } from '../services/pricing.js';
 import { useScrollReveal } from '../services/useScrollReveal.js';
+import { assetUrl } from '../services/paths.js';
 
 const tierOne = { id: 'free-fire-tier-1', title: 'جواهر الفئة الأولى' };
 const tierTwo = { id: 'free-fire-tier-2', title: 'جواهر الفئة الثانية' };
@@ -69,7 +70,7 @@ function ProductCard({ product, currency, onAdd, onViewDetails }) {
   return (
     <article ref={cardRef} className={`product-card product-card--${product.gameId === 'free-fire' ? 'violet' : 'blue'} reveal-on-scroll`} data-product-id={product.id}>
       <div className="product-card__top"><span className="mono-label">{product.gameName}</span><span className="product-availability">السعر المعتمد</span></div>
-      <div className="product-card__symbol"><img src={officialGameArtwork[product.gameId]} alt={product.gameId === 'pubg-mobile' ? 'صورة عملة PUBG UC' : 'صورة جواهر Free Fire Diamonds'} loading="lazy" decoding="async" /></div>
+      <div className="product-card__symbol"><img src={assetUrl(officialGameArtwork[product.gameId])} alt={product.gameId === 'pubg-mobile' ? 'صورة عملة PUBG UC' : 'صورة جواهر Free Fire Diamonds'} loading="lazy" decoding="async" /></div>
       <h3>{product.title}</h3>
       <p>{product.catalogGroup === tierOne.id ? tierOne.title : product.catalogGroup === tierTwo.id ? tierTwo.title : 'شحن PUBG Mobile UC'}</p>
       <div className="product-card__bottom"><strong className="product-card__price">{formatPrice(productPrice(product, currency), currency)}</strong><button className="product-detail-button" type="button" onClick={() => onViewDetails(product)} aria-label={`عرض تفاصيل ${product.gameName} ${product.title}`}>التفاصيل <span aria-hidden="true">↗</span></button></div>

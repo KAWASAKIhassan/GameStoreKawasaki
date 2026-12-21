@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import BrandMark from './BrandMark.jsx';
 import { storefront } from '../data/storefront.js';
+import { routeUrl } from '../services/paths.js';
 
 export default function Header({ cartCount, currentPath, onNavigate, onOpenCart, currency, onCurrencyChange }) {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -43,7 +44,7 @@ export default function Header({ cartCount, currentPath, onNavigate, onOpenCart,
         <div className="header-inner">
           <BrandMark onNavigate={onNavigate} />
           <nav className="main-nav" id="primary-navigation" aria-label="التنقل الرئيسي" data-open={menuOpen}>
-            {storefront.navigation.map((item, index) => <a key={item.href} style={{ '--menu-order': index }} className={`main-nav__link${isActive(item.href) ? ' main-nav__link--active' : ''}`} aria-current={isActive(item.href) ? 'page' : undefined} href={item.href} onClick={(event) => goTo(event, item.href)}>{item.label}</a>)}
+            {storefront.navigation.map((item, index) => <a key={item.href} style={{ '--menu-order': index }} className={`main-nav__link${isActive(item.href) ? ' main-nav__link--active' : ''}`} aria-current={isActive(item.href) ? 'page' : undefined} href={routeUrl(item.href)} onClick={(event) => goTo(event, item.href)}>{item.label}</a>)}
             <div className="header-currency-mobile"><span>العملة</span><CurrencySwitch currency={currency} onCurrencyChange={onCurrencyChange} /></div>
           </nav>
           <div className="header-actions">
