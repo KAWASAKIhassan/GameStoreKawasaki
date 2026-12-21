@@ -80,6 +80,22 @@ export default function App() {
     };
     document.title = `${titles[currentPath]} | GameStoreKawasaki`;
   }, [currentPath]);
+  // أضف الكود هنا مباشرةً
+  useEffect(() => {
+    const canonicalUrl = `https://gamestorekawasaki.pages.dev${currentPath}`;
+
+    let canonical = document.querySelector('link[rel="canonical"]');
+
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
+    }
+
+    canonical.href = canonicalUrl;
+  }, [currentPath]);
+
+  
 
   useEffect(() => writeCart(cart), [cart]);
   useEffect(() => {
