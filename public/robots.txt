@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://gamestorekawasaki.pages.dev/sitemap.xml
+Sitemap: https://kawasakihassan.github.io/GameStoreKawasaki/sitemap.xml

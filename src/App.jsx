@@ -82,7 +82,7 @@ export default function App() {
   }, [currentPath]);
   // أضف الكود هنا مباشرةً
   useEffect(() => {
-    const canonicalUrl = `https://gamestorekawasaki.pages.dev${currentPath}`;
+    const canonicalUrl = `https://kawasakihassan.github.io/GameStoreKawasaki${currentPath}`;
 
     let canonical = document.querySelector('link[rel="canonical"]');
 
