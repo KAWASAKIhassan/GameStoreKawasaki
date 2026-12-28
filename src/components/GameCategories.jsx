@@ -14,18 +14,40 @@ function GameCard({ game, index, onNavigate }) {
     onNavigate?.(pagePath);
   };
 
-  return (
-    <article ref={cardRef} className={`game-card game-card--${game.accent} reveal-on-scroll`}>
-      <a className="game-card__art" href={routeUrl(pagePath)} onClick={handleClick} tabIndex="-1"><img src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/pubg-mobile.png' : '/images/games/free-fire.png')} alt={`شعار ${game.name}`} loading="lazy" decoding="async" /></a>
-      <div className="game-card__topline"><span>{storefront.games.cardLabel} / 0{index + 1}</span><span className="game-card__status"><i /> {game.status}</span></div>
-      <div className="game-card__body">
-        <div className="game-card__glyph"><img src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/icons/pubg-icon.png' : '/images/games/icons/free-fire-icon.png')} alt={`أيقونة تطبيق ${game.name}`} loading="lazy" decoding="async" /><i aria-hidden="true" /></div>
-        <div className="game-card__info"><h3>{game.arabicName}</h3><p>{game.name}</p><span className="game-card__description">{game.description}</span></div>
+ return (
+  <article ref={cardRef} className={`game-card game-card--${game.accent} reveal-on-scroll`}>
+    <a className="game-card__art" href={routeUrl(pagePath)} onClick={handleClick} tabIndex="-1">
+      <img
+        src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/pubg-mobile.png' : '/images/games/free-fire.png')}
+        alt={`شعار ${game.name}`}
+        decoding="async"
+      />
+    </a>
+    <div className="game-card__topline">
+      <span>{storefront.games.cardLabel} / 0{index + 1}</span>
+      <span className="game-card__status"><i /> {game.status}</span>
+    </div>
+    <div className="game-card__body">
+      <div className="game-card__glyph">
+        <img
+          src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/icons/pubg-icon.png' : '/images/games/icons/free-fire-icon.png')}
+          alt={`أيقونة تطبيق ${game.name}`}
+          decoding="async"
+        />
+        <i aria-hidden="true" />
       </div>
-      <a href={routeUrl(pagePath)} onClick={handleClick} className="game-card__action">استكشف المنتجات <span aria-hidden="true">↗</span></a>
-      <div className="game-card__watermark" aria-hidden="true">{game.symbol}</div>
-    </article>
-  );
+      <div className="game-card__info">
+        <h3>{game.arabicName}</h3>
+        <p>{game.name}</p>
+        <span className="game-card__description">{game.description}</span>
+      </div>
+    </div>
+    <a href={routeUrl(pagePath)} onClick={handleClick} className="game-card__action">
+      استكشف المنتجات <span aria-hidden="true">↗</span>
+    </a>
+    <div className="game-card__watermark" aria-hidden="true">{game.symbol}</div>
+  </article>
+);
 }
 
 export default function GameCategories({ onNavigate, pageTitle = storefront.games.title }) {
