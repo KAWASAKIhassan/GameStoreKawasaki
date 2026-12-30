@@ -1,35 +1,43 @@
 # GameStoreKawasaki
 
-واجهة متجر ألعاب رقمية مبنية بـ React وVite وJavaScript وCSS. تحتفظ المرحلة الحالية بالتصميم والمكونات الموجودة، وتهيئ نقطة تكامل مستقبلية مع ASP.NET Core Web API دون إضافة Backend.
+متجر إلكتروني لعرض باقات شحن **شدات PUBG Mobile UC** و**جواهر Free Fire** في اليمن. يتيح الكتالوج مقارنة المنتجات والأسعار المسجلة بالريال اليمني والدولار، ثم تجهيز الطلب وإرساله عبر WhatsApp.
 
-## خطة المراحل المعتمدة
+**المتجر المباشر:** https://kawasakihassan.github.io/GameStoreKawasaki/
 
-1. الواجهة: React + Vite + JavaScript + CSS (المرحلة الحالية).
-2. API: ASP.NET Core Web API + C# (مرحلة مستقبلية، لم تبدأ).
-3. قاعدة البيانات: SQL Server + Entity Framework Core.
-4. بوابات الدفع والإشعارات والأتمتة.
+## الألعاب والكتالوج
 
-## تشغيل المشروع
+- **PUBG Mobile UC:** 14 خياراً من باقات الشدات.
+- **Free Fire Diamonds:** 10 خيارات موزعة على فئتين.
+- **إجمالي الكتالوج:** 24 خياراً.
+- **العملات:** YER وUSD، والأسعار محفوظة لكل عملة في بيانات الكتالوج ولا يعيد الموقع تحويلها تلقائياً.
 
-يتطلب Node.js وnpm. بعد تثبيتهما:
+## طريقة تجهيز الطلب
 
-```sh
-npm install
-npm run dev
-```
+1. افتح صفحة اللعبة واختر الباقة.
+2. أضف المنتج إلى السلة.
+3. أدخل الاسم ورقم التواصل وPlayer ID / UID المطلوب.
+4. راجع المنتجات والكمية والإجمالي والعملة.
+5. افتح WhatsApp لإرسال تفاصيل الطلب والتواصل.
 
-لإنشاء نسخة الإنتاج:
+لا توجد بوابة دفع إلكتروني أو عملية شحن آلية داخل الموقع. ولا يطلب نموذج الطلب كلمة مرور اللعبة أو رمز التحقق؛ المطلوب هو Player ID وبيانات التواصل فقط.
 
-```sh
-npm run build
-npm run preview
-```
+## صفحات المتجر
 
-## البيانات والتكامل
+- [الرئيسية](https://kawasakihassan.github.io/GameStoreKawasaki/)
+- [ألعاب الشحن](https://kawasakihassan.github.io/GameStoreKawasaki/games/)
+- [باقات PUBG وFree Fire](https://kawasakihassan.github.io/GameStoreKawasaki/bundles/)
+- [شحن شدات PUBG Mobile UC](https://kawasakihassan.github.io/GameStoreKawasaki/games/pubg-mobile/)
+- [شحن جواهر Free Fire](https://kawasakihassan.github.io/GameStoreKawasaki/games/free-fire/)
 
-- `src/data/games.js`: game card labels and visual metadata used by the independent game routes.
-- `src/data/products.js`: 24 approved products (14 PUBG Mobile UC, 5 Free Fire diamonds in tier one, and 5 in tier two). Both supplied currency prices are retained exactly.
-- `src/data/storefront.js`: نصوص وإعدادات الواجهة، مفصولة عن مكونات العرض.
-- `src/services/apiClient.js`: عميل طلبات JSON جاهز للاستخدام عند إنشاء الـ API في المرحلة الثانية. لا تستدعيه الواجهة حالياً ولا يوجد Backend.
+## التقنيات
 
-The cart is stored in browser `localStorage`. Prices are available in YER (default) and USD; both values come from the supplied catalog without recalculation. WhatsApp uses the centrally configured store number, overridable with `VITE_WHATSAPP_NUMBER`. API configuration remains future-facing through `VITE_API_BASE_URL`.
+React, Vite, JavaScript, CSS, HTML, GitHub Pages.
+
+## بيانات المشروع
+
+- المستودع: https://github.com/KAWASAKIhassan/GameStoreKawasaki
+- الاستضافة: GitHub Pages
+- الواجهة: عربية واتجاه RTL
+- عرض الأسعار: YER / USD
+- السلة: تخزين محلي في المتصفح (localStorage)
+- الطلب: رسالة WhatsApp يراجعها العميل قبل إرسالها
