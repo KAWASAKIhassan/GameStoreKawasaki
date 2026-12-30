@@ -39,6 +39,15 @@ for (const page of pages) {
 
   if (page.file.includes('pubg-mobile') || page.file.includes('free-fire')) {
     assert.ok(html.includes('أسئلة شائعة'), page.file + ': game FAQ content missing');
+    assert.ok(html.includes('لا تشارك كلمة المرور أو رمز التحقق'), page.file + ': account safety guidance missing');
+  }
+  if (page.file.includes('pubg-mobile')) {
+    assert.ok(html.includes('Info → Basic Info'), 'PUBG Player ID instructions missing');
+    assert.ok(html.includes('pubgmobile.helpshift.com'), 'Official PUBG ID reference missing');
+  }
+  if (page.file.includes('free-fire')) {
+    assert.ok(html.includes('UID أسفل الاسم'), 'Free Fire UID instructions missing');
+    assert.ok(html.includes('ffsuporte.garena.com'), 'Official Garena ID reference missing');
   }
 
   const imageTags = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
