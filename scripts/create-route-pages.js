@@ -43,7 +43,7 @@ function setMeta(html, attribute, key, value) {
   const replacement = '<meta ' + attribute + '="' + key + '" content="' + escapedValue + '">';
 
   if (pattern.test(html)) return html.replace(pattern, replacement);
-  return html.replace('</head>', '  ' + replacement + '\\n</head>');
+  return html.replace('</head>', '  ' + replacement + '\n</head>');
 }
 
 function setCanonical(html, url) {
@@ -55,7 +55,7 @@ function setCanonical(html, url) {
 }
 
 function setRenderedContent(html, pathname) {
-  if (!html.includes('<!--app-html-->')) {
+  if (!html.includes('<span id="app-html-placeholder"></span>')) {
     throw new Error('Missing prerender placeholder for ' + pathname);
   }
   return html.replace('<!--app-html-->', render(pathname));
