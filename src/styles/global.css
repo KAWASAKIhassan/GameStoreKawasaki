@@ -292,3 +292,5 @@ button:active, .button:active { transform: scale(.98); }
 
 .seo-content__details article a { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: #a9caff; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
 .seo-content__details article a:hover { color: #fff; }
+
+.order-form__security-note { margin: 0; padding: 10px 12px; border: 1px solid rgba(96,165,250,.22); border-radius: 9px; background: rgba(37,99,235,.08); color: #b8cbea; font-size: 11px; line-height: 1.8; }
