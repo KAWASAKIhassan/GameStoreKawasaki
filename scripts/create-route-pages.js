@@ -58,7 +58,7 @@ function setRenderedContent(html, pathname) {
   if (!html.includes('<span id="app-html-placeholder"></span>')) {
     throw new Error('Missing prerender placeholder for ' + pathname);
   }
-  return html.replace('<!--app-html-->', render(pathname));
+  return html.replace('<span id="app-html-placeholder"></span>', render(pathname));
 }
 
 const shellHtml = await readFile('dist/index.html', 'utf8');
