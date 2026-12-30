@@ -434,17 +434,20 @@
         {
           "amount": 190,
           "unit": "Coins",
-          "priceYer": 900
+          "priceYer": 900,
+          "priceSar": 6.92
         },
         {
           "amount": 800,
           "unit": "Coins",
-          "priceYer": 3500
+          "priceYer": 3500,
+          "priceSar": 26.92
         },
         {
           "amount": 1500,
           "unit": "Coins",
-          "priceYer": 5850
+          "priceYer": 5850,
+          "priceSar": 45
         }
       ]
     },
