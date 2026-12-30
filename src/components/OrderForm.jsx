@@ -54,7 +54,8 @@ export default function OrderForm({ items, currency }) {
       <form className="order-form" onSubmit={submit}>
         <label>الاسم الكامل<input name="name" autoComplete="name" value={customer.name} onChange={update} required maxLength={80} /></label>
         <label>رقم التواصل<input name="phone" type="tel" inputMode="tel" autoComplete="tel" value={customer.phone} onChange={update} required minLength={7} maxLength={24} pattern="[+0-9][0-9 ()-]{5,22}" title="أدخل رقم هاتف صالحاً مع رمز الدولة عند الحاجة." /></label>
-        {playerIdGames.map(([gameId, gameName]) => <label key={gameId}>Player ID — {gameName}<input name={`playerId-${gameId}`} value={customer.playerIds[gameId] || ''} onChange={(event) => updatePlayerId(gameId, event.target.value)} required maxLength={40} autoComplete="off" /></label>)}
+        {playerIdGames.length > 0 && <p id="player-id-security-note" className="order-form__security-note">أدخل رقم Player ID / UID فقط، وليس اسم اللاعب. لا تشارك كلمة المرور أو رمز التحقق مع أي جهة.</p>}
+        {playerIdGames.map(([gameId, gameName]) => <label key={gameId}>Player ID — {gameName}<input name={`playerId-${gameId}`} value={customer.playerIds[gameId] || ''} onChange={(event) => updatePlayerId(gameId, event.target.value)} required maxLength={40} autoComplete="off" inputMode="numeric" pattern="[0-9]+" title="أدخل رقم Player ID بالأرقام فقط." aria-describedby="player-id-security-note" /></label>)}
         <label>ملاحظة (اختياري)<textarea name="note" value={customer.note} onChange={update} rows="2" maxLength={240} /></label>
         <button className="button button--primary store-action" type="submit">مراجعة الطلب <span aria-hidden="true">↗</span></button>
       </form>
