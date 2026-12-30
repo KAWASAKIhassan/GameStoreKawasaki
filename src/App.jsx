@@ -73,7 +73,7 @@ function RouteIntro({ title, description, onNavigate }) {
 
         {art && (
           <div className="game-intro-art">
-            <img src={assetUrl(art)} alt={`شعار ${title}`} />
+            <img src={assetUrl(art)} alt={`شعار ${title}`} width={gameId === 'pubg-mobile' ? 1024 : 338} height={gameId === 'pubg-mobile' ? 761 : 196} />
           </div>
         )}
       </div>
@@ -148,6 +148,8 @@ function HomeDiscovery({ onNavigate }) {
             <img
               className="discovery-card__logo"
               src={assetUrl(entry.logo)}
+              width={entry.id === 'pubg-mobile' ? 1024 : 338}
+              height={entry.id === 'pubg-mobile' ? 761 : 196}
               alt={`شعار ${entry.id === 'pubg-mobile' ? 'PUBG Mobile' : 'Free Fire'}`}
               loading="lazy"
               decoding="async"
@@ -464,8 +466,8 @@ export default function App() {
           {currentPath === '/bundles' && (
             <>
               <RouteIntro
-                title="كل الباقات"
-                description="تصفح باقات PUBG Mobile وFree Fire المعتمدة."
+                title="باقات شحن PUBG وFree Fire"
+                description="قارن باقات شدات PUBG Mobile UC وجواهر Free Fire، وراجع الأسعار بالريال اليمني والدولار قبل إرسال الطلب عبر WhatsApp."
                 onNavigate={navigate}
               />
               <ProductShowcase
