@@ -121,3 +121,11 @@ await assert.rejects(access('dist/images/games/free-fire.png'), 'Old incorrect F
 await assert.rejects(access('dist/images/currencies/free-fire-diamond.png'), 'Old incorrect currency PNG filename should not be published');
 
 console.log('Verified sitemap, robots.txt, 24 catalog records, and all image file signatures.');
+
+const orderFormSource = await readFile('src/components/OrderForm.jsx', 'utf8');
+assert.ok(orderFormSource.includes('order-form__security-note'), 'Order form account safety note is missing');
+assert.ok(orderFormSource.includes('pattern="[0-9]+"'), 'Player ID must be validated as numeric');
+assert.ok(orderFormSource.includes('aria-describedby="player-id-security-note"'), 'Player ID safety hint is not associated with its input');
+const clientEntry = await readFile('src/main.jsx', 'utf8');
+assert.ok(clientEntry.includes('hydrateRoot'), 'Client must hydrate the prerendered HTML');
+console.log('Verified Player ID form safety and React hydration.');
