@@ -289,3 +289,6 @@ button:active, .button:active { transform: scale(.98); }
 .seo-faq details[open] summary { color: #a9caff; }
 .seo-faq details p { margin: 0; padding: 0 16px 15px; color: #a9b6c9; font-size: 11px; line-height: 1.9; }
 @media (max-width: 700px) { .seo-content { padding-block: 36px 44px; } .seo-content__facts,.seo-content__details { grid-template-columns: 1fr; gap: 9px; } .seo-content__links { flex-direction: column; align-items: stretch; } .seo-content__links a { justify-content: space-between; } }
+
+.seo-content__details article a { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; color: #a9caff; font-size: 11px; text-decoration: underline; text-underline-offset: 3px; }
+.seo-content__details article a:hover { color: #fff; }
