@@ -15,6 +15,15 @@ for (const page of pages) {
   assert.ok(html.includes('<div id="root">'), page.file + ': missing React root');
   assert.ok(!html.includes('app-html-placeholder'), page.file + ': prerender placeholder was not replaced');
   assert.ok(html.includes(page.heading), page.file + ': expected page content is missing');
+  if (page.file === 'dist/games/index.html') {
+    assert.ok(html.includes('games-seo-title'), 'Games route SEO content is missing');
+    assert.ok(html.includes('شحن شدات ببجي موبايل'), 'Games route PUBG internal link is missing');
+    assert.ok(html.includes('شحن جواهر فري فاير'), 'Games route Free Fire internal link is missing');
+  }
+  if (page.file === 'dist/index.html') {
+    assert.ok(html.includes('GameStoreKawasaki — متجر شحن شدات ببجي وجواهر فري فاير في اليمن'), 'Homepage descriptive SEO heading is missing');
+  }
+
   assert.ok(html.includes('<title>' + page.title + '</title>'), page.file + ': title mismatch');
   const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/s);
   assert.ok(canonicalTag && canonicalTag[0].includes(page.canonical), page.file + ': canonical mismatch');
