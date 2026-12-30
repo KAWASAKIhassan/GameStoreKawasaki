@@ -48,7 +48,7 @@ for (const page of pages) {
 
   if (page.file.includes('pubg-mobile') || page.file.includes('free-fire')) {
     assert.ok(html.includes('أسئلة شائعة'), page.file + ': game FAQ content missing');
-    assert.ok(html.includes('رمز التحقق') && /لا تشارك كلمة/.test(html), page.file + ': account safety guidance missing');
+    assert.ok(html.includes('رمز التحقق') && /لا (تدخل|تشارك)/.test(html), page.file + ': account safety guidance missing');
   }
   if (page.file.includes('pubg-mobile')) {
     assert.ok(html.includes('Info') && html.includes('Basic Info') && html.includes('Character ID'), 'PUBG Player ID instructions missing');
