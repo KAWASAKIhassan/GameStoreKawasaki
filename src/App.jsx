@@ -6,7 +6,7 @@ import GameCategories from './components/GameCategories.jsx';
 import ProductShowcase from './components/ProductShowcase.jsx';
 import CartPanel from './components/CartPanel.jsx';
 import Footer from './components/Footer.jsx';
-import { HomeSeoContent, GameSeoContent, BundleSeoContent } from './components/SeoContent.jsx';
+import { HomeSeoContent, GamesSeoContent, GameSeoContent, BundleSeoContent } from './components/SeoContent.jsx';
 import { products } from './data/products.js';
 import { games } from './data/games.js';
 import { MAX_QUANTITY, readCart, writeCart } from './services/cartStorage.js';
@@ -426,6 +426,7 @@ export default function App() {
                 onNavigate={navigate}
               />
               <GameCategories onNavigate={navigate} pageTitle="اختر لعبة الشحن" />
+              <GamesSeoContent />
             </>
           )}
 
