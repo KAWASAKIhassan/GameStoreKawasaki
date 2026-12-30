@@ -73,7 +73,7 @@ function RouteIntro({ title, description, onNavigate }) {
 
         {art && (
           <div className="game-intro-art">
-            <img src={assetUrl(art)} alt={`شعار ${title}`} />
+            <img src={assetUrl(art)} alt={`شعار ${title}`} width={gameId === 'pubg-mobile' ? 1024 : 338} height={gameId === 'pubg-mobile' ? 761 : 196} />
           </div>
         )}
       </div>
@@ -148,6 +148,8 @@ function HomeDiscovery({ onNavigate }) {
             <img
               className="discovery-card__logo"
               src={assetUrl(entry.logo)}
+              width={entry.id === 'pubg-mobile' ? 1024 : 338}
+              height={entry.id === 'pubg-mobile' ? 761 : 196}
               alt={`شعار ${entry.id === 'pubg-mobile' ? 'PUBG Mobile' : 'Free Fire'}`}
               loading="lazy"
               decoding="async"
@@ -201,9 +203,10 @@ function PurchaseSteps() {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(getPath);
-  const [cart, setCart] = useState(() => readCart(products.map((product) => product.id)));
+  const [cart, setCart] = useState([]);
+  const [isClientReady, setIsClientReady] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [currency, setCurrency] = useState(getInitialCurrency);
+  const [currency, setCurrency] = useState('YER');
   const [notice, setNotice] = useState('');
 
   const cartProducts = useMemo(
@@ -315,15 +318,25 @@ export default function App() {
     updateMeta('property', 'og:url', canonicalUrl);
   }, [currentPath]);
 
-  useEffect(() => writeCart(cart), [cart]);
+  useEffect(() => {
+    setCart(readCart(products.map((product) => product.id)));
+    setCurrency(getInitialCurrency());
+    setIsClientReady(true);
+  }, []);
 
   useEffect(() => {
+    if (!isClientReady) return;
+    writeCart(cart);
+  }, [cart, isClientReady]);
+
+  useEffect(() => {
+    if (!isClientReady) return;
     try {
       window.localStorage.setItem(CURRENCY_STORAGE_KEY, currency);
     } catch {
       /* The selected currency remains available in memory if storage is unavailable. */
     }
-  }, [currency]);
+  }, [currency, isClientReady]);
 
   useEffect(() => {
     if (!notice) return undefined;
@@ -453,8 +466,8 @@ export default function App() {
           {currentPath === '/bundles' && (
             <>
               <RouteIntro
-                title="كل الباقات"
-                description="تصفح باقات PUBG Mobile وFree Fire المعتمدة."
+                title="باقات شحن PUBG وFree Fire"
+                description="قارن باقات شدات PUBG Mobile UC وجواهر Free Fire، وراجع الأسعار بالريال اليمني والدولار قبل إرسال الطلب عبر WhatsApp."
                 onNavigate={navigate}
               />
               <ProductShowcase

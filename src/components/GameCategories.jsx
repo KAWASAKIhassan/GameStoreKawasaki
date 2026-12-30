@@ -20,6 +20,8 @@ function GameCard({ game, index, onNavigate }) {
       <img
         src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/pubg-mobile.png' : '/images/games/free-fire.jpg')}
         alt={`شعار ${game.name}`}
+        width={game.id === 'pubg-mobile' ? 1024 : 338}
+        height={game.id === 'pubg-mobile' ? 761 : 196}
         decoding="async"
       />
     </a>
@@ -32,6 +34,8 @@ function GameCard({ game, index, onNavigate }) {
         <img
           src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/icons/pubg-icon.png' : '/images/games/icons/free-fire-icon.png')}
           alt={`أيقونة تطبيق ${game.name}`}
+          width="512"
+          height="512"
           decoding="async"
         />
         <i aria-hidden="true" />

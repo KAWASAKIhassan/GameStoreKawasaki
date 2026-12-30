@@ -41,6 +41,12 @@ for (const page of pages) {
     assert.ok(html.includes('أسئلة شائعة'), page.file + ': game FAQ content missing');
   }
 
+  const imageTags = [...html.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
+  for (const imageTag of imageTags) {
+    assert.ok(/\bwidth="\d+"/.test(imageTag), page.file + ': image width is missing');
+    assert.ok(/\bheight="\d+"/.test(imageTag), page.file + ': image height is missing');
+  }
+
   const imageSources = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((match) => match[1]);
   for (const source of imageSources) {
     if (!source.startsWith('/GameStoreKawasaki/')) continue;
@@ -48,5 +54,5 @@ for (const page of pages) {
     await access('dist/' + relativePath);
   }
 
-  console.log('Verified ' + page.file + ' (' + productCount + ' products, ' + page.schema + ' schema)');
+  console.log('Verified ' + page.file + ' (' + productCount + ' products, ' + page.schema + ' schema, ' + imageTags.length + ' sized images)');
 }
