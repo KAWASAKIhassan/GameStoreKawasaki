@@ -296,6 +296,8 @@ export default function App() {
     updateMeta('name', 'description', page.description);
     updateMeta('property', 'og:title', page.title);
     updateMeta('property', 'og:description', page.description);
+    updateMeta('name', 'twitter:title', page.title);
+    updateMeta('name', 'twitter:description', page.description);
 
     const canonicalPath = currentPath === '/' ? '/' : `${currentPath}/`;
     const canonicalUrl = `${SITE_URL}${canonicalPath}`;
