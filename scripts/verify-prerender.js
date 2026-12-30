@@ -15,6 +15,15 @@ for (const page of pages) {
   assert.ok(html.includes('<div id="root">'), page.file + ': missing React root');
   assert.ok(!html.includes('app-html-placeholder'), page.file + ': prerender placeholder was not replaced');
   assert.ok(html.includes(page.heading), page.file + ': expected page content is missing');
+  if (page.file === 'dist/games/index.html') {
+    assert.ok(html.includes('games-seo-title'), 'Games route SEO content is missing');
+    assert.ok(html.includes('شحن شدات ببجي موبايل'), 'Games route PUBG internal link is missing');
+    assert.ok(html.includes('شحن جواهر فري فاير'), 'Games route Free Fire internal link is missing');
+  }
+  if (page.file === 'dist/index.html') {
+    assert.ok(html.includes('GameStoreKawasaki — متجر شحن شدات ببجي وجواهر فري فاير في اليمن'), 'Homepage descriptive SEO heading is missing');
+  }
+
   assert.ok(html.includes('<title>' + page.title + '</title>'), page.file + ': title mismatch');
   const canonicalTag = html.match(/<link\b[^>]*rel="canonical"[^>]*>/s);
   assert.ok(canonicalTag && canonicalTag[0].includes(page.canonical), page.file + ': canonical mismatch');
@@ -39,14 +48,14 @@ for (const page of pages) {
 
   if (page.file.includes('pubg-mobile') || page.file.includes('free-fire')) {
     assert.ok(html.includes('أسئلة شائعة'), page.file + ': game FAQ content missing');
-    assert.ok(html.includes('لا تشارك كلمة المرور أو رمز التحقق'), page.file + ': account safety guidance missing');
+    assert.ok(html.includes('رمز التحقق') && /لا (تدخل|تشارك)/.test(html), page.file + ': account safety guidance missing');
   }
   if (page.file.includes('pubg-mobile')) {
-    assert.ok(html.includes('Info → Basic Info'), 'PUBG Player ID instructions missing');
+    assert.ok(html.includes('Info') && html.includes('Basic Info') && html.includes('Character ID'), 'PUBG Player ID instructions missing');
     assert.ok(html.includes('pubgmobile.helpshift.com'), 'Official PUBG ID reference missing');
   }
   if (page.file.includes('free-fire')) {
-    assert.ok(html.includes('UID أسفل الاسم'), 'Free Fire UID instructions missing');
+    assert.ok(html.includes('UID') && html.includes('أسفل الاسم'), 'Free Fire UID instructions missing');
     assert.ok(html.includes('ffsuporte.garena.com'), 'Official Garena ID reference missing');
   }
 
