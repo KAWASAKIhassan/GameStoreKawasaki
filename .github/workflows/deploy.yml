@@ -39,3 +39,63 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  smoke-test:
+    name: Verify published website
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check published routes and assets
+        env:
+          SITE_URL: https://kawasakihassan.github.io/GameStoreKawasaki
+        run: |
+          set -euo pipefail
+
+          check_page() {
+            local path="$1"
+            local expected="$2"
+            local expected_products="$3"
+            local file
+            file="$(mktemp)"
+            local ready=0
+
+            for attempt in $(seq 1 12); do
+              if curl -fsSL --max-time 30 "$SITE_URL$path" -o "$file" && grep -Fq "$expected" "$file"; then
+                ready=1
+                break
+              fi
+              sleep 5
+            done
+
+            if [ "$ready" -ne 1 ]; then
+              echo "Published page failed content check: $path"
+              exit 1
+            fi
+
+            grep -Fq 'rel="canonical"' "$file"
+            grep -Fq 'application/ld+json' "$file"
+            local actual_products
+            actual_products="$( (grep -o 'data-product-id=' "$file" || true) | wc -l | tr -d ' ')"
+            if [ "$actual_products" != "$expected_products" ]; then
+              echo "$path expected $expected_products products but found $actual_products"
+              exit 1
+            fi
+
+            echo "Live page verified: $path ($actual_products products)"
+            rm -f "$file"
+          }
+
+          check_page "/" "شحن شدات ببجي" 0
+          check_page "/games/" "ألعاب الشحن المتاحة" 0
+          check_page "/bundles/" "باقات PUBG وFree Fire" 24
+          check_page "/games/pubg-mobile/" "شحن شدات ببجي موبايل UC" 14
+          check_page "/games/free-fire/" "شحن جواهر فري فاير" 10
+
+          curl -fsSI "$SITE_URL/images/games/free-fire.jpg" >/dev/null
+          curl -fsSI "$SITE_URL/images/currencies/free-fire-diamond.webp" >/dev/null
+          curl -fsSI "$SITE_URL/robots.txt" >/dev/null
+          curl -fsSL "$SITE_URL/robots.txt" | grep -Fq "Sitemap: $SITE_URL/sitemap.xml"
+          curl -fsSL "$SITE_URL/sitemap.xml" -o sitemap-live.xml
+          live_urls="$( (grep -o '<loc>' sitemap-live.xml || true) | wc -l | tr -d ' ')"
+          test "$live_urls" = "5"
+          echo "Live sitemap, robots.txt, and renamed images verified."
