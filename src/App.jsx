@@ -39,7 +39,7 @@ function RouteIntro({ title, description, onNavigate }) {
   const art = gameId === 'pubg-mobile'
     ? '/images/games/pubg-mobile.png'
     : gameId === 'free-fire'
-      ? '/images/games/free-fire.png'
+      ? '/images/games/free-fire.jpg'
       : null;
 
   return (
@@ -96,7 +96,7 @@ function HomeDiscovery({ onNavigate }) {
       description: 'اختر من فئتي جواهر Free Fire المعتمدتين.',
       path: '/games/free-fire',
       accent: 'violet',
-      logo: '/images/games/free-fire.png',
+      logo: '/images/games/free-fire.jpg',
     },
   ];
 
