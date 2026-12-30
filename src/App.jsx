@@ -6,6 +6,7 @@ import GameCategories from './components/GameCategories.jsx';
 import ProductShowcase from './components/ProductShowcase.jsx';
 import CartPanel from './components/CartPanel.jsx';
 import Footer from './components/Footer.jsx';
+import { HomeSeoContent, GameSeoContent, BundleSeoContent } from './components/SeoContent.jsx';
 import { products } from './data/products.js';
 import { games } from './data/games.js';
 import { MAX_QUANTITY, readCart, writeCart } from './services/cartStorage.js';
@@ -251,12 +252,12 @@ export default function App() {
       '/': {
         title: 'شحن شدات ببجي وجواهر فري فاير في اليمن | GameStoreKawasaki',
         description:
-          'متجر GameStoreKawasaki لشحن شدات ببجي UC وجواهر فري فاير في اليمن. اطلب شحنتك بسهولة عبر واتساب.',
+          'متجر شحن في اليمن لشدات PUBG Mobile UC وجواهر Free Fire. قارن الباقات والأسعار بالريال اليمني والدولار، وجهّز طلبك عبر WhatsApp.',
       },
       '/games': {
-        title: 'الألعاب المتاحة | GameStoreKawasaki',
+        title: 'ألعاب الشحن المتاحة | PUBG Mobile وFree Fire | GameStoreKawasaki',
         description:
-          'تصفح الألعاب المتاحة في متجر GameStoreKawasaki واختر اللعبة التي تريد شحنها.',
+          'اختر PUBG Mobile لشحن شدات UC أو Free Fire لشحن الجواهر. تصفح صفحات الألعاب والباقات والأسعار بالريال اليمني والدولار.',
       },
       '/games/pubg-mobile': {
         title: 'شحن شدات ببجي موبايل UC في اليمن | GameStoreKawasaki',
@@ -269,9 +270,9 @@ export default function App() {
           'اشحن جواهر فري فاير Free Fire في اليمن. تصفح الفئات والأسعار بالريال اليمني والدولار، وأرسل طلبك عبر واتساب.',
       },
       '/bundles': {
-        title: 'جميع باقات الشحن | GameStoreKawasaki',
+        title: 'باقات شحن PUBG وFree Fire والأسعار | GameStoreKawasaki',
         description:
-          'تصفح باقات PUBG Mobile وFree Fire المتاحة في متجر GameStoreKawasaki.',
+          'قارن 24 خياراً لشحن شدات PUBG Mobile UC وجواهر Free Fire. الأسعار بالريال اليمني والدولار، وإرسال الطلب عبر WhatsApp.',
       },
     };
 
@@ -398,11 +399,19 @@ export default function App() {
               <GameCategories onNavigate={navigate} />
               <HomeDiscovery onNavigate={navigate} />
               <PurchaseSteps />
+              <HomeSeoContent />
             </>
           )}
 
           {currentPath === '/games' && (
-            <GameCategories onNavigate={navigate} pageTitle="الألعاب المتاحة" />
+            <>
+              <RouteIntro
+                title="ألعاب الشحن المتاحة"
+                description="اختر PUBG Mobile لشحن شدات UC أو Free Fire لشحن الجواهر، ثم افتح صفحة اللعبة لمراجعة الفئات والأسعار."
+                onNavigate={navigate}
+              />
+              <GameCategories onNavigate={navigate} pageTitle="اختر لعبة الشحن" />
+            </>
           )}
 
           {currentPath === '/games/pubg-mobile' && (
@@ -418,6 +427,7 @@ export default function App() {
                 onCurrencyChange={setCurrency}
                 onAddToCart={addToCart}
               />
+              <GameSeoContent gameId="pubg-mobile" />
             </>
           )}
 
@@ -434,6 +444,7 @@ export default function App() {
                 onCurrencyChange={setCurrency}
                 onAddToCart={addToCart}
               />
+              <GameSeoContent gameId="free-fire" />
             </>
           )}
 
@@ -449,6 +460,7 @@ export default function App() {
                 onCurrencyChange={setCurrency}
                 onAddToCart={addToCart}
               />
+              <BundleSeoContent />
             </>
           )}
         </div>
