@@ -1,5 +1,5 @@
-
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { render } from '../dist/server/entry-server.js';
 
 const SITE_URL = 'https://kawasakihassan.github.io/GameStoreKawasaki';
 
@@ -8,13 +8,13 @@ const routes = [
     path: 'games',
     title: 'الألعاب المتاحة | GameStoreKawasaki',
     description:
-      'تصفح الألعاب المتاحة في متجر GameStoreKawasaki واختر اللعبة التي تريد شحنها.',
+      'تصفح ألعاب PUBG Mobile وFree Fire المتاحة للشحن في متجر GameStoreKawasaki، واختر اللعبة المناسبة.',
   },
   {
     path: 'bundles',
-    title: 'جميع باقات الشحن | GameStoreKawasaki',
+    title: 'باقات شحن PUBG وFree Fire والأسعار | GameStoreKawasaki',
     description:
-      'تصفح باقات PUBG Mobile وFree Fire المتاحة في متجر GameStoreKawasaki.',
+      'قارن باقات شدات PUBG Mobile UC وجواهر Free Fire، وشاهد الأسعار بالريال اليمني والدولار واطلب عبر واتساب.',
   },
   {
     path: 'games/pubg-mobile',
@@ -44,28 +44,30 @@ function setMeta(html, attribute, key, value) {
     `<meta\\s+[^>]*${attribute}=["']${key}["'][^>]*>`,
     'i'
   );
-
   const replacement = `<meta ${attribute}="${key}" content="${escapedValue}">`;
 
-  if (pattern.test(html)) {
-    return html.replace(pattern, replacement);
-  }
-
-  return html.replace('</head>', `  ${replacement}\n</head>`);
+  if (pattern.test(html)) return html.replace(pattern, replacement);
+  return html.replace('</head>', `  ${replacement}\\n</head>`);
 }
 
 function setCanonical(html, url) {
-  const pattern = /<link\s+[^>]*rel=["']canonical["'][^>]*>/i;
+  const pattern = /<link\\s+[^>]*rel=["']canonical["'][^>]*>/i;
   const replacement = `<link rel="canonical" href="${url}">`;
 
-  if (pattern.test(html)) {
-    return html.replace(pattern, replacement);
-  }
-
-  return html.replace('</head>', `  ${replacement}\n</head>`);
+  if (pattern.test(html)) return html.replace(pattern, replacement);
+  return html.replace('</head>', `  ${replacement}\\n</head>`);
 }
 
-const mainHtml = await readFile('dist/index.html', 'utf8');
+function setRenderedContent(html, pathname) {
+  if (!html.includes('<!--app-html-->')) {
+    throw new Error(`Missing prerender placeholder for ${pathname}`);
+  }
+  return html.replace('<!--app-html-->', render(pathname));
+}
+
+const shellHtml = await readFile('dist/index.html', 'utf8');
+await writeFile('dist/index.html', setRenderedContent(shellHtml, '/'), 'utf8');
+console.log('Prerendered homepage: dist/index.html');
 
 for (const route of routes) {
   const targetDirectory = `dist/${route.path}`;
@@ -73,20 +75,18 @@ for (const route of routes) {
 
   await mkdir(targetDirectory, { recursive: true });
 
-  let html = mainHtml;
-
+  let html = shellHtml;
   html = html.replace(
-    /<title>[\s\S]*?<\/title>/i,
+    /<title>[\\s\\S]*?<\\/title>/i,
     `<title>${escapeHtml(route.title)}</title>`
   );
-
   html = setMeta(html, 'name', 'description', route.description);
   html = setMeta(html, 'property', 'og:title', route.title);
   html = setMeta(html, 'property', 'og:description', route.description);
   html = setMeta(html, 'property', 'og:url', canonicalUrl);
   html = setCanonical(html, canonicalUrl);
+  html = setRenderedContent(html, `/${route.path}/`);
 
   await writeFile(`${targetDirectory}/index.html`, html, 'utf8');
-
-  console.log(`Created SEO page: ${targetDirectory}/index.html`);
+  console.log(`Created prerendered SEO page: ${targetDirectory}/index.html`);
 }
