@@ -56,3 +56,59 @@ for (const page of pages) {
 
   console.log('Verified ' + page.file + ' (' + productCount + ' products, ' + page.schema + ' schema, ' + imageTags.length + ' sized images)');
 }
+
+const expectedUrls = [
+  base + '/',
+  base + '/games/',
+  base + '/bundles/',
+  base + '/games/pubg-mobile/',
+  base + '/games/free-fire/',
+];
+const sitemap = await readFile('public/sitemap.xml', 'utf8');
+assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), 'Sitemap XML declaration must be first');
+assert.ok(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), 'Sitemap namespace is missing');
+const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
+assert.deepEqual(sitemapUrls, expectedUrls, 'Sitemap URLs must match the five canonical routes in order');
+assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap contains duplicate URLs');
+assert.equal(await readFile('dist/sitemap.xml', 'utf8'), sitemap, 'Published sitemap differs from source sitemap');
+
+const robots = await readFile('public/robots.txt', 'utf8');
+assert.ok(robots.includes('User-agent: *'), 'robots.txt must include the wildcard user agent');
+assert.ok(robots.includes('Allow: /'), 'robots.txt must allow crawling');
+assert.ok(robots.includes('Sitemap: ' + base + '/sitemap.xml'), 'robots.txt sitemap URL mismatch');
+assert.equal(await readFile('dist/robots.txt', 'utf8'), robots, 'Published robots.txt differs from source');
+
+const { products } = await import('../src/data/products.js');
+assert.equal(products.length, 24, 'Catalog must contain 24 products');
+assert.equal(products.filter((product) => product.gameId === 'pubg-mobile').length, 14, 'PUBG catalog count mismatch');
+assert.equal(products.filter((product) => product.gameId === 'free-fire').length, 10, 'Free Fire catalog count mismatch');
+assert.equal(new Set(products.map((product) => product.id)).size, products.length, 'Product IDs must be unique');
+for (const product of products) {
+  assert.ok(Number.isFinite(product.prices.YER) && product.prices.YER > 0, product.id + ': invalid YER price');
+  assert.ok(Number.isFinite(product.prices.USD) && product.prices.USD > 0, product.id + ': invalid USD price');
+}
+
+const imageChecks = [
+  { path: 'public/images/games/pubg-mobile.png', format: 'png' },
+  { path: 'public/images/games/free-fire.jpg', format: 'jpg' },
+  { path: 'public/images/games/icons/pubg-icon.png', format: 'png' },
+  { path: 'public/images/games/icons/free-fire-icon.png', format: 'png' },
+  { path: 'public/images/currencies/pubg-uc.png', format: 'png' },
+  { path: 'public/images/currencies/free-fire-diamond.webp', format: 'webp' },
+];
+for (const image of imageChecks) {
+  const bytes = await readFile(image.path);
+  if (image.format === 'png') {
+    assert.ok(bytes.subarray(0, 8).equals(Buffer.from([137, 80, 78, 71, 13, 10, 26, 10])), image.path + ': PNG signature mismatch');
+  } else if (image.format === 'jpg') {
+    assert.ok(bytes[0] === 255 && bytes[1] === 216, image.path + ': JPEG signature mismatch');
+  } else {
+    assert.equal(bytes.toString('ascii', 0, 4), 'RIFF', image.path + ': WebP RIFF header missing');
+    assert.equal(bytes.toString('ascii', 8, 12), 'WEBP', image.path + ': WebP signature missing');
+  }
+  await access('dist/' + image.path.replace('public/', ''));
+}
+await assert.rejects(access('dist/images/games/free-fire.png'), 'Old incorrect Free Fire PNG filename should not be published');
+await assert.rejects(access('dist/images/currencies/free-fire-diamond.png'), 'Old incorrect currency PNG filename should not be published');
+
+console.log('Verified sitemap, robots.txt, 24 catalog records, and all image file signatures.');
