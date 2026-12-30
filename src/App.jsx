@@ -259,14 +259,14 @@ export default function App() {
           'تصفح الألعاب المتاحة في متجر GameStoreKawasaki واختر اللعبة التي تريد شحنها.',
       },
       '/games/pubg-mobile': {
-        title: 'شحن شدات PUBG Mobile UC في اليمن | GameStoreKawasaki',
+        title: 'شحن شدات ببجي موبايل UC في اليمن | GameStoreKawasaki',
         description:
-          'تصفح باقات شدات PUBG Mobile UC واختر الكمية المناسبة لشحن حسابك.',
+          'اشحن شدات ببجي موبايل PUBG Mobile UC في اليمن. تصفح الباقات والأسعار بالريال اليمني والدولار، وأرسل طلبك عبر واتساب.',
       },
       '/games/free-fire': {
-        title: 'شحن جواهر Free Fire في اليمن | GameStoreKawasaki',
+        title: 'شحن جواهر فري فاير Free Fire في اليمن | GameStoreKawasaki',
         description:
-          'تصفح باقات جواهر Free Fire واختر الفئة المناسبة لشحن حسابك.',
+          'اشحن جواهر فري فاير Free Fire في اليمن. تصفح الفئات والأسعار بالريال اليمني والدولار، وأرسل طلبك عبر واتساب.',
       },
       '/bundles': {
         title: 'جميع باقات الشحن | GameStoreKawasaki',
@@ -408,8 +408,8 @@ export default function App() {
           {currentPath === '/games/pubg-mobile' && (
             <>
               <RouteIntro
-                title={games.find((game) => game.id === 'pubg-mobile').arabicName}
-                description="باقات UC المعتمدة للعبة PUBG Mobile."
+                title="شحن شدات ببجي موبايل UC"
+                description="تصفح باقات شدات ببجي موبايل PUBG Mobile UC، واختر الكمية المناسبة. الأسعار بالريال اليمني والدولار، والطلب عبر واتساب."
                 onNavigate={navigate}
               />
               <ProductShowcase
@@ -424,8 +424,8 @@ export default function App() {
           {currentPath === '/games/free-fire' && (
             <>
               <RouteIntro
-                title={games.find((game) => game.id === 'free-fire').arabicName}
-                description="جواهر Free Fire المعتمدة، مرتبة حسب الفئتين المتاحتين."
+                title="شحن جواهر فري فاير"
+                description="تصفح باقات جواهر فري فاير Free Fire واختر الفئة المناسبة. الأسعار بالريال اليمني والدولار، والطلب عبر واتساب."
                 onNavigate={navigate}
               />
               <ProductShowcase
