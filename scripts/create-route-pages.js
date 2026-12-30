@@ -18,15 +18,15 @@ const routes = [
   },
   {
     path: 'games/pubg-mobile',
-    title: 'شحن شدات PUBG Mobile UC في اليمن | GameStoreKawasaki',
+    title: 'شحن شدات ببجي موبايل UC في اليمن | GameStoreKawasaki',
     description:
-      'تصفح باقات شدات PUBG Mobile UC واختر الكمية المناسبة لشحن حسابك.',
+      'اشحن شدات ببجي موبايل PUBG Mobile UC في اليمن. تصفح الباقات والأسعار بالريال اليمني والدولار، وأرسل طلبك عبر واتساب.',
   },
   {
     path: 'games/free-fire',
-    title: 'شحن جواهر Free Fire في اليمن | GameStoreKawasaki',
+    title: 'شحن جواهر فري فاير Free Fire في اليمن | GameStoreKawasaki',
     description:
-      'تصفح باقات جواهر Free Fire واختر الفئة المناسبة لشحن حسابك.',
+      'اشحن جواهر فري فاير Free Fire في اليمن. تصفح الفئات والأسعار بالريال اليمني والدولار، وأرسل طلبك عبر واتساب.',
   },
 ];
 
