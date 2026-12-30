@@ -262,3 +262,7 @@ button:active, .button:active { transform: scale(.98); }
 @media (max-width: 560px) { .desktop-break { display: none; } .footer-main > p { grid-column: 1 / -1; grid-row: 2; } .footer-links { grid-column: 1 / -1; grid-row: 3; gap: 11px; } .footer-whatsapp { white-space: nowrap; } }
 
 .product-card__symbol img { width: 100%; height: 100%; padding: 5px; object-fit: contain; border-radius: inherit; }
+
+
+/* Server-rendered pages remain readable when JavaScript is unavailable. */
+.no-js .reveal-on-scroll { opacity: 1; transform: none; }
