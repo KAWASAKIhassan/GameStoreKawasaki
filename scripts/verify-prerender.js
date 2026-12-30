@@ -19,7 +19,7 @@ for (const page of pages) {
   const productCount = (html.match(/data-product-id=/g) || []).length;
   assert.equal(productCount, page.products, page.file + ': product count mismatch');
 
-  const imageSources = [...html.matchAll(/<img\\b[^>]*\\bsrc="([^"]+)"/g)].map((match) => match[1]);
+  const imageSources = [...html.matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map((match) => match[1]);
   for (const source of imageSources) {
     if (!source.startsWith('/GameStoreKawasaki/')) continue;
     const relativePath = source.slice('/GameStoreKawasaki/'.length);
