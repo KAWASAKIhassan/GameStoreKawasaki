@@ -10,7 +10,7 @@ const tierOne = { id: 'free-fire-tier-1', title: 'جواهر الفئة الأو
 const tierTwo = { id: 'free-fire-tier-2', title: 'جواهر الفئة الثانية' };
 const officialGameArtwork = {
   'pubg-mobile': '/images/currencies/pubg-uc.png',
-  'free-fire': '/images/currencies/free-fire-diamond.png',
+  'free-fire': '/images/currencies/free-fire-diamond.webp',
 };
 const catalogGroups = [
   { id: 'pubg-mobile', title: 'PUBG Mobile UC' },
