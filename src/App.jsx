@@ -201,9 +201,10 @@ function PurchaseSteps() {
 
 export default function App() {
   const [currentPath, setCurrentPath] = useState(getPath);
-  const [cart, setCart] = useState(() => readCart(products.map((product) => product.id)));
+  const [cart, setCart] = useState([]);
+  const [isClientReady, setIsClientReady] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
-  const [currency, setCurrency] = useState(getInitialCurrency);
+  const [currency, setCurrency] = useState('YER');
   const [notice, setNotice] = useState('');
 
   const cartProducts = useMemo(
@@ -315,15 +316,25 @@ export default function App() {
     updateMeta('property', 'og:url', canonicalUrl);
   }, [currentPath]);
 
-  useEffect(() => writeCart(cart), [cart]);
+  useEffect(() => {
+    setCart(readCart(products.map((product) => product.id)));
+    setCurrency(getInitialCurrency());
+    setIsClientReady(true);
+  }, []);
 
   useEffect(() => {
+    if (!isClientReady) return;
+    writeCart(cart);
+  }, [cart, isClientReady]);
+
+  useEffect(() => {
+    if (!isClientReady) return;
     try {
       window.localStorage.setItem(CURRENCY_STORAGE_KEY, currency);
     } catch {
       /* The selected currency remains available in memory if storage is unavailable. */
     }
-  }, [currency]);
+  }, [currency, isClientReady]);
 
   useEffect(() => {
     if (!notice) return undefined;
