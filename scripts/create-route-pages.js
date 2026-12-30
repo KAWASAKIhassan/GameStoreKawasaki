@@ -62,7 +62,8 @@ function setRenderedContent(html, pathname) {
 }
 
 const shellHtml = await readFile('dist/index.html', 'utf8');
-await writeFile('dist/index.html', setRenderedContent(shellHtml, '/'), 'utf8');
+const homeHtml = setCanonical(shellHtml, SITE_URL + '/');
+await writeFile('dist/index.html', setRenderedContent(homeHtml, '/'), 'utf8');
 console.log('Prerendered homepage: dist/index.html');
 
 for (const route of routes) {
