@@ -18,7 +18,7 @@ function GameCard({ game, index, onNavigate }) {
   <article ref={cardRef} className={`game-card game-card--${game.accent} reveal-on-scroll`}>
     <a className="game-card__art" href={routeUrl(pagePath)} onClick={handleClick} tabIndex="-1">
       <img
-        src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/pubg-mobile.png' : '/images/games/free-fire.png')}
+        src={assetUrl(game.id === 'pubg-mobile' ? '/images/games/pubg-mobile.png' : '/images/games/free-fire.jpg')}
         alt={`شعار ${game.name}`}
         decoding="async"
       />
