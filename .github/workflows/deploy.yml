@@ -94,8 +94,8 @@ jobs:
           curl -fsSI "$SITE_URL/images/games/free-fire.jpg" >/dev/null
           curl -fsSI "$SITE_URL/images/currencies/free-fire-diamond.webp" >/dev/null
           curl -fsSI "$SITE_URL/robots.txt" >/dev/null
-          curl -fsSL "$SITE_URL/robots.txt" | grep -Fq "Sitemap: $SITE_URL/sitemap.xml"
-          curl -fsSL "$SITE_URL/sitemap.xml" -o sitemap-live.xml
+          curl -fsSL "$SITE_URL/robots.txt" | grep -Fq "Sitemap: $SITE_URL/sitemap-updated.xml"
+          curl -fsSL "$SITE_URL/sitemap-updated.xml" -o sitemap-live.xml
           live_urls="$( (grep -o '<loc>' sitemap-live.xml || true) | wc -l | tr -d ' ')"
           test "$live_urls" = "5"
           echo "Live sitemap, robots.txt, and renamed images verified."

@@ -3,7 +3,7 @@ import { readFile, access } from 'node:fs/promises';
 
 const base = 'https://kawasakihassan.github.io/GameStoreKawasaki';
 const pages = [
-  { file: 'dist/index.html', canonical: base + '/', title: 'شحن شدات ببجي وجواهر فري فاير في اليمن | GameStoreKawasaki', heading: 'شحن شدات ببجي', products: 0, schema: 'store' },
+  { file: 'dist/index.html', canonical: base + '/', title: 'GameStoreKawasaki | متجر شحن PUBG وFree Fire في اليمن', heading: 'شحن شدات ببجي', products: 0, schema: 'store' },
   { file: 'dist/games/index.html', canonical: base + '/games/', title: 'ألعاب الشحن المتاحة | PUBG Mobile وFree Fire | GameStoreKawasaki', heading: 'ألعاب الشحن المتاحة', products: 0, schema: 'breadcrumb' },
   { file: 'dist/bundles/index.html', canonical: base + '/bundles/', title: 'باقات شحن PUBG وFree Fire والأسعار | GameStoreKawasaki', heading: 'باقات PUBG وFree Fire', products: 24, schema: 'breadcrumb' },
   { file: 'dist/games/pubg-mobile/index.html', canonical: base + '/games/pubg-mobile/', title: 'شحن شدات ببجي موبايل UC في اليمن | GameStoreKawasaki', heading: 'شحن شدات ببجي موبايل UC', products: 14, schema: 'breadcrumb' },
