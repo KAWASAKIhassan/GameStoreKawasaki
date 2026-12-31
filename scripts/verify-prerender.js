@@ -82,18 +82,18 @@ const expectedUrls = [
   base + '/games/pubg-mobile/',
   base + '/games/free-fire/',
 ];
-const sitemap = await readFile('public/sitemap.xml', 'utf8');
+const sitemap = await readFile('public/sitemap-updated.xml', 'utf8');
 assert.ok(sitemap.startsWith('<?xml version="1.0" encoding="UTF-8"?>'), 'Sitemap XML declaration must be first');
 assert.ok(sitemap.includes('xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'), 'Sitemap namespace is missing');
 const sitemapUrls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
 assert.deepEqual(sitemapUrls, expectedUrls, 'Sitemap URLs must match the five canonical routes in order');
 assert.equal(new Set(sitemapUrls).size, sitemapUrls.length, 'Sitemap contains duplicate URLs');
-assert.equal(await readFile('dist/sitemap.xml', 'utf8'), sitemap, 'Published sitemap differs from source sitemap');
+assert.equal(await readFile('dist/sitemap-updated.xml', 'utf8'), sitemap, 'Published sitemap differs from source sitemap');
 
 const robots = await readFile('public/robots.txt', 'utf8');
 assert.ok(robots.includes('User-agent: *'), 'robots.txt must include the wildcard user agent');
 assert.ok(robots.includes('Allow: /'), 'robots.txt must allow crawling');
-assert.ok(robots.includes('Sitemap: ' + base + '/sitemap.xml'), 'robots.txt sitemap URL mismatch');
+assert.ok(robots.includes('Sitemap: ' + base + '/sitemap-updated.xml'), 'robots.txt sitemap URL mismatch');
 assert.equal(await readFile('dist/robots.txt', 'utf8'), robots, 'Published robots.txt differs from source');
 
 const { products } = await import('../src/data/products.js');
